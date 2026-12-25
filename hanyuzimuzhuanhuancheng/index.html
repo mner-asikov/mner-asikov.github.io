@@ -1,0 +1,770 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>韩语字幕转换成中文_韩剧韩综中文字幕翻译_字幕翻译工具</title>
+<meta name="description" content="专注韩语字幕转换成中文的在线字幕翻译服务，支持SRT与ASS格式、批量处理、术语库校订与人工质检，让韩剧韩综字幕自然准确。">
+<meta name="keywords" content="韩语字幕转换成中文,韩剧字幕翻译,韩综中文字幕,SRT字幕翻译,字幕翻译工具">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#1f4e8c;
+  --brand-dark:#153662;
+  --brand-light:#e8f0fb;
+  --accent:#e0603a;
+  --accent-soft:#fdeee8;
+  --ink:#1b2430;
+  --muted:#5b6777;
+  --line:#d8e0ea;
+  --bg:#f6f9fd;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 22px rgba(27,48,86,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Noto Sans SC",system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(.95rem,1.05vw,1.03rem);
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.container{width:min(1160px,92vw);margin-inline:auto}
+/* 顶部 */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.93);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.12rem;color:var(--brand-dark);letter-spacing:.5px}
+.logo .mark{
+  width:2rem;height:2rem;border-radius:9px;flex:none;
+  background:linear-gradient(135deg,var(--brand),#3f7ac0);
+  color:#fff;display:grid;place-items:center;font-size:.9rem;
+}
+.nav{display:flex;align-items:center;gap:.2rem}
+.nav a{
+  padding:.5rem .8rem;border-radius:9px;color:var(--ink);font-size:.94rem;
+  transition:background .2s,color .2s;
+}
+.nav a:hover{background:var(--brand-light);color:var(--brand-dark);text-decoration:none}
+.nav a:active{transform:translateY(1px)}
+.nav-toggle{
+  display:none;background:var(--brand);color:#fff;border:0;border-radius:10px;
+  font-size:1.15rem;line-height:1;padding:.55rem .75rem;cursor:pointer;
+}
+/* 首屏 */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:
+    linear-gradient(120deg,rgba(19,44,80,.92),rgba(31,78,140,.80) 55%,rgba(224,96,58,.66)),
+    url("https://images.unsplash.com/photo-1590845947670-c009801ffa74?auto=format&fit=crop&w=1600&q=70") center/cover no-repeat;
+}
+.hero-inner{padding:clamp(2.6rem,7vw,5.4rem) 0;max-width:760px}
+.hero .eyebrow{
+  display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);
+  padding:.25rem .85rem;border-radius:999px;font-size:.82rem;letter-spacing:.08em;margin-bottom:1rem;
+}
+.hero h1{
+  font-size:clamp(1.6rem,4.4vw,2.65rem);line-height:1.28;margin:0 0 1rem;font-weight:800;
+}
+.hero p{font-size:clamp(.95rem,1.7vw,1.1rem);opacity:.94;margin:0 0 1.6rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;border:0;cursor:pointer;
+  padding:.78rem 1.5rem;border-radius:11px;font-size:.98rem;font-weight:600;
+  transition:transform .18s,box-shadow .18s,background .18s;font-family:inherit;
+}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(224,96,58,.32)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(224,96,58,.42)}
+.btn-ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.5)}
+.btn-ghost:hover{background:rgba(255,255,255,.24);transform:translateY(-2px)}
+/* 通用区块 */
+section{padding:clamp(2.6rem,6vw,4.4rem) 0}
+.section-head{margin-bottom:2rem;max-width:730px}
+.section-head .tag{
+  display:inline-block;color:var(--accent);font-weight:700;font-size:.82rem;letter-spacing:.12em;
+  margin-bottom:.4rem;text-transform:uppercase;
+}
+.section-head h2{font-size:clamp(1.35rem,3vw,1.95rem);margin:0 0 .7rem;line-height:1.35;color:var(--brand-dark)}
+.section-head p{color:var(--muted);margin:0}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:0 14px 34px rgba(27,48,86,.16);border-color:#bdd0e8}
+/* 服务网格 */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+.svc{padding:1.5rem}
+.svc .ico{
+  width:2.7rem;height:2.7rem;border-radius:11px;display:grid;place-items:center;
+  background:var(--brand-light);color:var(--brand);font-size:1.3rem;margin-bottom:.9rem;
+}
+.svc h3{margin:0 0 .5rem;font-size:1.08rem;color:var(--brand-dark)}
+.svc p{margin:0;color:var(--muted);font-size:.94rem}
+/* 流程 */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;counter-reset:step}
+.step{position:relative;padding:1.4rem 1.2rem;background:var(--card);border:1px solid var(--line);border-radius:var(--radius)}
+.step::before{
+  counter-increment:step;content:counter(step,decimal-leading-zero);
+  font-size:1.5rem;font-weight:800;color:var(--brand-light);
+  -webkit-text-stroke:1px var(--brand);display:block;margin-bottom:.4rem;
+}
+.step h3{margin:0 0 .4rem;font-size:1rem;color:var(--brand-dark)}
+.step p{margin:0;font-size:.9rem;color:var(--muted)}
+/* 标签筛选 + 案例 */
+.filters{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.4rem}
+.chip{
+  background:#fff;border:1px solid var(--line);color:var(--muted);
+  padding:.42rem 1rem;border-radius:999px;font-size:.88rem;cursor:pointer;font-family:inherit;
+  transition:all .2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+.cases{display:grid;grid-template-columns:repeat(2,1fr);gap:1.3rem}
+.case{overflow:hidden;display:flex;flex-direction:column}
+.case img{aspect-ratio:16/9;object-fit:cover;transition:transform .4s}
+.case:hover img{transform:scale(1.05)}
+.case-body{padding:1.2rem 1.25rem 1.35rem;flex:1;display:flex;flex-direction:column}
+.case h3{margin:0 0 .45rem;font-size:1.06rem;color:var(--brand-dark)}
+.case .meta{font-size:.8rem;color:var(--accent);font-weight:600;margin-bottom:.5rem}
+.case p{margin:0 0 1rem;color:var(--muted);font-size:.93rem;flex:1}
+.case .foot{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.like-btn,.fav-btn{
+  background:var(--bg);border:1px solid var(--line);border-radius:999px;
+  padding:.35rem .85rem;font-size:.85rem;color:var(--muted);cursor:pointer;font-family:inherit;
+  transition:all .2s;display:inline-flex;align-items:center;gap:.35rem;
+}
+.like-btn:hover,.fav-btn:hover{border-color:var(--accent);color:var(--accent)}
+.like-btn.on{background:var(--accent-soft);border-color:var(--accent);color:#c4441f;font-weight:600}
+.fav-btn.on{background:#e9f7ee;border-color:#2f9e5b;color:#22794a;font-weight:600}
+/* 筛选结果提示 */
+.filter-note{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  background:var(--brand-light);border:1px solid #cfe0f5;border-radius:11px;padding:.7rem 1.1rem;
+  font-size:.9rem;color:var(--brand-dark);margin-bottom:1.3rem;
+}
+.filter-note b{color:var(--brand)}
+/* 术语库 表格 */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+table{border-collapse:collapse;width:100%;min-width:520px}
+th,td{padding:.85rem 1.1rem;text-align:left;font-size:.93rem;border-bottom:1px solid var(--line)}
+th{background:var(--brand-light);color:var(--brand-dark);font-weight:700;white-space:nowrap}
+tbody tr:hover{background:#f2f7fe}
+td:first-child{font-weight:600;color:var(--brand)}
+/* FAQ */
+.faq-list{display:grid;gap:.75rem;max-width:860px}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;cursor:pointer;font-family:inherit;
+  padding:1.05rem 1.2rem;font-size:1rem;font-weight:600;color:var(--brand-dark);
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.faq-q:hover{background:var(--brand-light)}
+.faq-q .arrow{transition:transform .25s;color:var(--accent);font-size:1.1rem;flex:none}
+.faq-item.open .faq-q .arrow{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;color:var(--muted);font-size:.94rem}
+.faq-a p{margin:0;padding:0 1.2rem 1.1rem}
+/* 评价 */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.quote{padding:1.4rem}
+.quote p{margin:0 0 1rem;color:var(--muted);font-size:.94rem}
+.quote .who{display:flex;align-items:center;gap:.7rem;font-size:.88rem;color:var(--brand-dark);font-weight:600}
+.quote .who img{width:2.4rem;height:2.4rem;border-radius:50%;object-fit:cover}
+/* 联系 / CTA */
+.cta-band{
+  background:linear-gradient(120deg,var(--brand-dark),var(--brand));
+  color:#fff;border-radius:18px;padding:clamp(1.8rem,4vw,2.8rem);
+  display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:center;
+}
+.cta-band h2{margin:0 0 .7rem;font-size:clamp(1.3rem,2.6vw,1.75rem);line-height:1.4}
+.cta-band p{margin:0;opacity:.9;font-size:.95rem}
+.form-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.form-row input{
+  flex:1 1 200px;min-width:0;padding:.8rem 1rem;border-radius:11px;border:1px solid rgba(255,255,255,.45);
+  background:rgba(255,255,255,.12);color:#fff;font-family:inherit;font-size:.94rem;
+}
+.form-row input::placeholder{color:rgba(255,255,255,.75)}
+.form-row input:focus{background:rgba(255,255,255,.22);border-color:#fff;outline:none}
+.msg{margin-top:.8rem;font-size:.88rem;min-height:1.3rem;color:#ffe1d4}
+/* 页脚 */
+footer{background:#101c2e;color:#b9c6d8;padding:2.6rem 0 1.6rem;font-size:.9rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}
+footer h3{color:#fff;font-size:.98rem;margin:0 0 .8rem}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+footer a{color:#b9c6d8}
+footer a:hover{color:#fff}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1.1rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.84rem;color:#8fa0b7;
+}
+.refresh-badge{
+  display:inline-block;font-size:.74rem;background:rgba(255,255,255,.1);border-radius:999px;
+  padding:.1rem .6rem;margin-left:.4rem;
+}
+/* 回到顶部 */
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.3rem;z-index:40;
+  width:2.9rem;height:2.9rem;border-radius:50%;border:0;cursor:pointer;
+  background:var(--brand);color:#fff;font-size:1.1rem;box-shadow:0 8px 22px rgba(31,78,140,.35);
+  opacity:0;visibility:hidden;transform:translateY(10px);transition:all .28s;
+}
+.to-top.show{opacity:1;visibility:visible;transform:translateY(0)}
+.to-top:hover{background:var(--accent)}
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:4.6rem;transform:translate(-50%,14px);
+  background:#101c2e;color:#fff;padding:.7rem 1.3rem;border-radius:999px;font-size:.9rem;
+  opacity:0;visibility:hidden;transition:all .28s;z-index:60;box-shadow:0 10px 26px rgba(0,0,0,.28);
+}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+/* 响应式 */
+@media (max-width:1024px){
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .quotes{grid-template-columns:repeat(2,1fr)}
+  .cta-band{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  .nav{
+    position:absolute;left:0;right:0;top:100%;
+    flex-direction:column;align-items:stretch;gap:0;
+    background:#fff;border-bottom:1px solid var(--line);
+    max-height:0;overflow:hidden;transition:max-height .3s ease;
+    box-shadow:0 14px 26px rgba(27,48,86,.12);
+  }
+  .nav.open{max-height:420px}
+  .nav a{padding:.85rem 1.1rem;border-bottom:1px solid var(--line);border-radius:0}
+  .grid-3,.cases,.steps,.quotes,.footer-grid{grid-template-columns:1fr}
+  .section-head h2{font-size:1.3rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#top" aria-label="韩语字幕转换成中文 首页">
+      <span class="mark" aria-hidden="true">译</span>
+      韩语字幕转换成中文
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="展开导航菜单">☰</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <a href="#services">服务能力</a>
+      <a href="#workflow">翻译流程</a>
+      <a href="#cases">案例作品</a>
+      <a href="#glossary">术语库</a>
+      <a href="#faq">常见问题</a>
+      <a href="#contact">获取报价</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="container hero-inner">
+      <span class="eyebrow">SRT · ASS · VTT 全格式支持</span>
+      <h1>韩语字幕转换成中文，让每一句台词都自然落地</h1>
+      <p>从韩剧、韩综到纪录片与短剧，我们提供韩语字幕转换成中文的一站式方案：格式解析、时间轴对齐、术语统一、风格润色与人工校订，中文表达不拗口、不丢梗、不超屏。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#contact">提交字幕文件试译</a>
+        <a class="btn btn-ghost" href="#cases">查看翻译案例</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag">Services</span>
+        <h2>围绕韩语字幕转换成中文的全流程服务</h2>
+        <p>字幕不是逐字翻译。我们把韩语口语、敬语体系、网络流行语与情景语境一起转成中文观众熟悉的表达，再按平台规范交付可用文件。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card svc">
+          <div class="ico" aria-hidden="true">≡</div>
+          <h3>格式精准转换</h3>
+          <p>支持 SRT、ASS、VTT、TXT 与硬字幕识别稿。转换过程中保留原有时间码、样式标签与双语结构，可直接导入剪辑软件或上传视频平台。</p>
+        </article>
+        <article class="card svc">
+          <div class="ico" aria-hidden="true">✎</div>
+          <h3>口语化中文润色</h3>
+          <p>韩语敬语、半语与方言在中文里没有一一对应，我们按照人物关系与情绪强度改写，让台词读起来像母语对白，而不是翻译腔。</p>
+        </article>
+        <article class="card svc">
+          <div class="ico" aria-hidden="true">✚</div>
+          <h3>专业术语与设定库</h3>
+          <p>医疗、法律、竞技、历史题材建立独立术语表，人名、地名、称谓、职业技能统一命名，跨集跨季保持一致，避免前后译法打架。</p>
+        </article>
+        <article class="card svc">
+          <div class="ico" aria-hidden="true">⏱</div>
+          <h3>时间轴与轴校对</h3>
+          <p>字幕切分控制单行字数与停留时长，长句拆分、短句合并，避免出现闪字、压字与跳轴，提升移动端观看的阅读舒适度。</p>
+        </article>
+        <article class="card svc">
+          <div class="ico" aria-hidden="true">◎</div>
+          <h3>文化注释与梗处理</h3>
+          <p>综艺游戏、谐音梗、职称称呼与地域文化做注释或等效替换，让中文观众看懂笑点，同时不打断节奏、不影响画面观感。</p>
+        </article>
+        <article class="card svc">
+          <div class="ico" aria-hidden="true">✓</div>
+          <h3>双层质检交付</h3>
+          <p>完稿后由第二语种审校复核错译漏译，再做中文通读与格式检查，交付前提供改动说明，便于团队后续复用与迭代。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="workflow" style="background:#fff;border-block:1px solid var(--line)">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag">Workflow</span>
+        <h2>韩语字幕转换成中文的四步交付流程</h2>
+        <p>从收到文件到成品交付，每一步都有明确产出物与确认节点，进度可视、修改可控、术语可追溯。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>解析与评估</h3>
+          <p>检查字幕编码、时间码与文件结构，识别题材难度与专有名词密度，给出返稿周期与术语准备清单。</p>
+        </div>
+        <div class="step">
+          <h3>术语建库</h3>
+          <p>提取人物称谓、机构名称、专业词汇与重复出现的固定表达，建立本项目专属词表并确认统一译名。</p>
+        </div>
+        <div class="step">
+          <h3>翻译与润色</h3>
+          <p>按语境完成韩语字幕转换成中文的主体翻译，再进行口语化改写与单行字数控制，确保中文流畅易读。</p>
+        </div>
+        <div class="step">
+          <h3>质检与交付</h3>
+          <p>复核时间轴与格式标签，通读全篇排查错漏，输出成品文件与改动说明，支持一次范围内的合理修订。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cases">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag">Cases</span>
+        <h2>不同题材的字幕翻译案例</h2>
+        <p>点击标签筛选，查看各类韩语字幕转换成中文项目的处理要点与观众反馈。</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="案例标签筛选">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="drama">韩剧</button>
+        <button class="chip" data-filter="variety">韩综</button>
+        <button class="chip" data-filter="short">短剧</button>
+        <button class="chip" data-filter="doc">纪录片</button>
+      </div>
+
+      <div class="filter-note" id="filterNote">
+        当前显示 <b id="shownCount">4</b> 个案例，共 4 个。点击卡片上的按钮可点赞或收藏，结果仅在本页即时展示。
+      </div>
+
+      <div class="cases" id="caseList">
+
+        <article class="card case" data-cat="drama" data-id="c1">
+          <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=900&q=70" alt="韩剧情感对白字幕翻译场景，屏幕呈现中文字幕">
+          <div class="case-body">
+            <div class="meta">韩剧 · 爱情悬疑</div>
+            <h3>情感对白与敬语转换</h3>
+            <p>整季 16 集字幕处理，重点解决敬语转半语的语阶变化。中文里用称呼与语气词承接情绪落差，长句按镜头拆行，避免心理独白超屏。</p>
+            <div class="foot">
+              <button class="like-btn" data-likes="128" aria-label="点赞此案例">♥ <span>128</span></button>
+              <button class="fav-btn" aria-label="收藏此案例">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card case" data-cat="variety" data-id="c2">
+          <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=900&q=70" alt="综艺节目录制现场，用于展示韩综中文字幕的翻译效果">
+          <div class="case-body">
+            <div class="meta">韩综 · 游戏真人秀</div>
+            <h3>谐音梗与综艺花字</h3>
+            <p>节目节奏快、笑点密集，采用等效替换与简短注释双方案。角色反应字幕保留吐槽感，花字与屏幕提示同步处理，保证笑声不落空。</p>
+            <div class="foot">
+              <button class="like-btn" data-likes="96" aria-label="点赞此案例">♥ <span>96</span></button>
+              <button class="fav-btn" aria-label="收藏此案例">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card case" data-cat="short" data-id="c3">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=70" alt="竖屏短剧剪辑界面，字幕条位于画面下方">
+          <div class="case-body">
+            <div class="meta">短剧 · 竖屏投放</div>
+            <h3>竖屏短格式字数控制</h3>
+            <p>按竖屏安全区压缩单行字数，每句不超过 14 字，前 3 秒抓情绪。批量 200 集统一角色命名，跨集人称与称谓零漂移。</p>
+            <div class="foot">
+              <button class="like-btn" data-likes="74" aria-label="点赞此案例">♥ <span>74</span></button>
+              <button class="fav-btn" aria-label="收藏此案例">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card case" data-cat="doc" data-id="c4">
+          <img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=900&q=70" alt="纪录片拍摄与访谈，用于展示纪录片字幕的翻译与校对">
+          <div class="case-body">
+            <div class="meta">纪录片 · 人文历史</div>
+            <h3>解说词与访谈双语处理</h3>
+            <p>解说词保持书面语庄重感，访谈部分还原说话人口吻，同一片内切换自然。历史称谓与年号采用可检索的标准译名。</p>
+            <div class="foot">
+              <button class="like-btn" data-likes="52" aria-label="点赞此案例">♥ <span>52</span></button>
+              <button class="fav-btn" aria-label="收藏此案例">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="glossary" style="background:#fff;border-block:1px solid var(--line)">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag">Glossary</span>
+        <h2>字幕翻译中常见的表述对照</h2>
+        <p>同一句韩语在不同关系中需要不同中文处理，下表为韩语字幕转换成中文时高频出现的处理方式示例。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only" style="position:absolute;left:-9999px">韩语字幕转换成中文常见表述对照表</caption>
+          <thead>
+            <tr>
+              <th scope="col">场景类型</th>
+              <th scope="col">韩语原句特征</th>
+              <th scope="col">中文处理思路</th>
+              <th scope="col">落地效果</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>晚辈致歉</td>
+              <td>敬语体结尾</td>
+              <td>改用「我错了」等口语短句，视关系决定是否保留称呼</td>
+              <td>情绪直接，不显生硬</td>
+            </tr>
+            <tr>
+              <td>综艺吐槽</td>
+              <td>感叹词加反问</td>
+              <td>替换为中文网络高频吐槽词，控制字数不遮挡画面</td>
+              <td>笑点即时可读</td>
+            </tr>
+            <tr>
+              <td>职场对话</td>
+              <td>职务加敬称</td>
+              <td>统一为部门称呼或姓名加职务，全片一致</td>
+              <td>人物关系清晰</td>
+            </tr>
+            <tr>
+              <td>悬疑独白</td>
+              <td>长句多重修饰</td>
+              <td>按画面节奏拆成两行，保留停顿与留白</td>
+              <td>阅读不压迫</td>
+            </tr>
+            <tr>
+              <td>情感告白</td>
+              <td>省略主语</td>
+              <td>补足必要指代，避免中文产生歧义</td>
+              <td>语义准确自然</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <span class="tag">Voices</span>
+        <h2>合作团队的真实反馈</h2>
+        <p>来自制作方、发行方与个人创作者的评价，聚焦韩语字幕转换成中文的交付质量与协作效率。</p>
+      </div>
+      <div class="quotes">
+        <article class="card quote">
+          <p>“同一部剧 16 集一次性交付，术语表从第一集用到最后一集，人物称呼没有一处漂移，后期剪辑几乎不用回调。”</p>
+          <div class="who">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&q=70" alt="剧集后期统筹负责人头像">
+            <span>沈女士 · 剧集后期统筹</span>
+          </div>
+        </article>
+        <article class="card quote">
+          <p>“综艺的梗最难处理，他们给的等效替换方案让中文观众当场笑出来，花字和字幕同步得很好。”</p>
+          <div class="who">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=70" alt="综艺节目发行方负责人头像">
+            <span>冯先生 · 节目发行</span>
+          </div>
+        </article>
+        <article class="card quote">
+          <p>“竖屏短剧 200 集批量做，字数控制得很稳，投放平台审核一次通过，省了我们大量返工时间。”</p>
+          <div class="who">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=70" alt="短剧内容运营负责人头像">
+            <span>罗女士 · 内容运营</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag">FAQ</span>
+        <h2>关于韩语字幕转换成中文的常见问题</h2>
+        <p>点击问题展开答案，了解更多交付标准、格式兼容与协作方式。</p>
+      </div>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">支持哪些字幕格式？<span class="arrow" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>支持 SRT、ASS、SSA、VTT、TXT 以及无时间码的纯文稿。ASS 文件会保留原有样式标签与定位信息，VTT 适配网页播放器，SRT 可直接导入主流剪辑与上传工具。若只有无字幕视频，也可先做语音转写再进入翻译流程。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">翻译速度大概多久？<span class="arrow" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>常规剧集按有效时长估算，普通标准约每集 1 个工作日，加急可压缩至半天并安排双人并行。综艺因花字与屏幕提示较多，建议预留更多校对时间。纪录片与人文学科题材在术语建库阶段确认后再进入翻译，整体周期按集数打包评估。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">会保留韩语原文做双语字幕吗？<span class="arrow" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>可以。双语交付时会按「韩文上行、中文下行」或「中文上行、韩文下行」排版，并自动调整字号与行距避免压字。若目标是单语播放，则只输出中文成品，同时附一份对照文稿方便内部复用。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">交付后可以修改吗？<span class="arrow" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>每个项目包含一次范围内的合理修订，针对错译、漏译、时间轴偏移与格式异常进行修正。如涉及整体风格调整或新增片段，会另行说明工作量。修改稿同样提供差异说明，便于团队核对。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">术语和人物命名怎么保持一致？<span class="arrow" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>项目启动时建立专属词表，记录人名、地名、称谓、机构与专业词汇，翻译阶段强制调用，质检阶段逐条核对。多集连载项目会按批次更新词表，确保后续新集直接沿用同一套译名。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="background:#fff;border-top:1px solid var(--line)">
+    <div class="container">
+      <div class="cta-band">
+        <div>
+          <h2>把下一部作品的韩语字幕转换成中文</h2>
+          <p>留下联系方式，我们会在一个工作日内回复文件规格与报价建议，并提供小样试译，方便你判断中文表达是否符合预期。</p>
+          <div class="form-row">
+            <input type="email" id="emailInput" placeholder="输入你的邮箱，用于接收报价建议" aria-label="邮箱地址">
+            <button class="btn btn-primary" id="submitBtn" type="button">提交需求</button>
+          </div>
+          <div class="msg" id="formMsg" role="status" aria-live="polite"></div>
+        </div>
+        <div>
+          <ul style="list-style:none;margin:0;padding:0;display:grid;gap:.7rem;font-size:.94rem">
+            <li>· 支持批量文件与长期合作</li>
+            <li>· 提供 SRT / ASS / VTT 交付</li>
+            <li>· 术语库与角色命名全片统一</li>
+            <li>· 交付前双层质检与通读</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>韩语字幕转换成中文</h3>
+        <p style="margin:0;color:#8fa0b7">专注韩语字幕转换成中文的字幕翻译与本地化服务，覆盖韩剧、韩综、短剧与纪录片，强调口语化中文表达与格式精准交付。</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul>
+          <li><a href="#services">服务能力</a></li>
+          <li><a href="#workflow">翻译流程</a></li>
+          <li><a href="#cases">案例作品</a></li>
+          <li><a href="#glossary">术语对照</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>服务范围</h3>
+        <ul>
+          <li>韩剧字幕翻译</li>
+          <li>韩综中文字幕制作</li>
+          <li>SRT 字幕格式转换</li>
+          <li>竖屏短剧字幕投放</li>
+          <li>纪录片解说词翻译</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 韩语字幕转换成中文 字幕翻译服务<span class="refresh-badge">内容更新于 2026/12/24</span></span>
+      <span>字幕本地化 · 术语统一 · 双层质检</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到页面顶部" title="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var navToggle=document.getElementById('navToggle');
+  var nav=document.getElementById('mainNav');
+  navToggle.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+    navToggle.textContent=open?'✕':'☰';
+  });
+  nav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'&&nav.classList.contains('open')){
+      nav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent='☰';
+    }
+  });
+
+  /* Toast 提示 */
+  var toast=document.getElementById('toast'),toastTimer=null;
+  function showToast(text){
+    toast.textContent=text;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+
+  /* 标签筛选 */
+  var chips=document.querySelectorAll('.chip');
+  var cards=document.querySelectorAll('.case');
+  var shownCount=document.getElementById('shownCount');
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.classList.remove('active');});
+      chip.classList.add('active');
+      var f=chip.getAttribute('data-filter');
+      var n=0;
+      cards.forEach(function(card){
+        var match=(f==='all'||card.getAttribute('data-cat')===f);
+        card.style.display=match?'':'none';
+        if(match)n++;
+      });
+      shownCount.textContent=n;
+      showToast('已筛选：'+chip.textContent.trim()+'（'+n+' 个案例）');
+    });
+  });
+
+  /* 点赞数字变化 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var span=btn.querySelector('span');
+      var base=parseInt(btn.getAttribute('data-likes'),10);
+      if(btn.classList.toggle('on')){
+        span.textContent=base+1;
+        showToast('已点赞，感谢你的反馈');
+      }else{
+        span.textContent=base;
+        showToast('已取消点赞');
+      }
+    });
+  });
+
+  /* 收藏状态切换 */
+  document.querySelectorAll('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      if(btn.classList.toggle('on')){
+        btn.textContent='★ 已收藏';
+        showToast('已加入收藏');
+      }else{
+        btn.textContent='☆ 收藏';
+        showToast('已取消收藏');
+      }
+    });
+  });
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q=item.querySelector('.faq-q');
+    var a=item.querySelector('.faq-a');
+    q.addEventListener('click',function(){
+      var open=item.classList.toggle('open');
+      q.setAttribute('aria-expanded',open?'true':'false');
+      a.style.maxHeight=open?a.scrollHeight+'px':'0px';
+    });
+  });
+
+  /* 回到顶部 */
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>420){toTop.classList.add('show');}
+    else{toTop.classList.remove('show');}
+  },{passive:true});
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  /* 表单提交反馈 */
+  var submitBtn=document.getElementById('submitBtn');
+  var emailInput=document.getElementById('emailInput');
+  var formMsg=document.getElementById('formMsg');
+  submitBtn.addEventListener('click',function(){
+    var v=emailInput.value.trim();
+    var ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    if(!ok){
+      formMsg.textContent='请填写有效的邮箱地址，方便我们发送报价建议。';
+      formMsg.style.color='#ffd7c6';
+      emailInput.focus();
+      return;
+    }
+    formMsg.textContent='需求已收到，我们会在一个工作日内回复文件规格与报价建议。';
+    formMsg.style.color='#d6f5e0';
+    emailInput.value='';
+    showToast('提交成功，请留意邮箱');
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"韩语字幕转换成中文",
+  "url":"https://www.example.com/",
+  "inLanguage":"zh-CN",
+  "description":"专注韩语字幕转换成中文的字幕翻译服务，支持SRT与ASS格式、批量处理、术语库校订与人工质检。",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.example.com/search?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Service",
+  "name":"韩语字幕转换成中文",
+  "serviceType":"字幕翻译与本地化",
+  "provider":{"@type":"Organization","name":"韩语字幕转换成中文"},
+  "areaServed":"CN",
+  "description":"提供韩剧、韩综、短剧与纪录片的韩语字幕转换成中文服务，包含格式转换、口语化润色、术语统一与双层质检。",
+  "offers":{"@type":"Offer","priceCurrency":"CNY","availability":"https://schema.org/InStock"}
+}
+</script>
+
+</body>
+</html>
